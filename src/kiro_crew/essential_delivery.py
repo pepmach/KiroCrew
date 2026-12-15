@@ -326,8 +326,10 @@ class EssentialDelivery:
         conversation it already holds across a cancelled turn
         (``SessionCapabilities.keeps_history_on_cancel``); it is asked only
         once the engine has ended the turn ``cancelled``, and a True answer
-        leaves the earlier acknowledgments standing.
-        What the cancelled message carried itself is still not acknowledged.
+        leaves the earlier acknowledgments standing. It also acknowledges what
+        the cancelled message carried when the model answered it (text or a tool
+        call before the cancel); a message cancelled before any output stays
+        unacknowledged.
 
         *unanswered_failure_keeps_history* answers the same for a turn that failed
         before any model output, by an error stop or an exception
